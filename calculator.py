@@ -6,6 +6,31 @@ def subtract(a, b):
 
 def multiply(a, b):
     return a * b
-print("Wynik dodawania:", add(5, 3))
-print("Wynik odejmowania:", subtract(10, 4))
-print("Wynik mnożenia:", multiply(6, 7))
+
+def divide(a, b):
+    if b == 0:
+        raise ValueError("Nie można dzielić przez zero!")
+    return a / b
+
+print("Witaj w prostym kalkulatorze!")
+print("Wybierz operację: (1-4)")
+print("1. Dodawanie")
+print("2. Odejmowanie")
+print("3. Mnożenie")
+print("4. Dzielenie")
+
+choice = input("Wprowadź numer operacji (1/2/3/4): ")
+a = float(input("Wprowadź pierwszą liczbę: "))
+b = float(input("Wprowadź drugą liczbę: "))
+
+if choice == '1':
+    print(f"Wynik: {add(a, b)}")
+elif choice == '2':
+    print(f"Wynik: {subtract(a, b)}")
+elif choice == '3':
+    print(f"Wynik: {multiply(a, b)}")
+elif choice == '4':
+    try:
+        print(f"Wynik: {divide(a, b)}")
+    except ValueError as e:
+        print(e)
